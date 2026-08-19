@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahad Raj Khan — Digital Marketing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF9F6;
+    --panel:#FFFFFF;
+    --ink:#15141C;
+    --ink-soft:#4A4856;
+    --line:rgba(21,20,28,0.10);
+
+    --indigo:#4C3CF0;
+    --indigo-ink:#241A8F;
+    --coral:#FF4D6D;
+    --coral-ink:#8F1B32;
+    --lime:#D6F23C;
+    --lime-ink:#4A5507;
+    --mint:#00C896;
+    --mint-ink:#00543F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;letter-spacing:-0.01em;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  img{max-width:100%;display:block;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--coral);}
+  .brand .name{font-family:'Fraunces',serif;font-weight:600;font-size:18px;}
+  .navlinks{display:flex;gap:34px;align-items:center;}
+  .navlinks a{font-size:14px;font-weight:600;color:var(--ink-soft);transition:color .2s;}
+  .navlinks a:hover{color:var(--indigo);}
+  .navcta{
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+    background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:100px;
+    transition:transform .2s, background .2s;
+  }
+  .navcta:hover{background:var(--indigo);transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{position:relative;padding:64px 0 0;overflow:hidden;}
+  .hero-band{
+    position:absolute;inset:0;top:-10%;height:120%;
+    background:var(--indigo);
+    clip-path:polygon(0 12%, 100% 0%, 100% 78%, 0% 100%);
+    z-index:0;
+  }
+  .hero-inner{position:relative;z-index:1;padding:90px 0 130px;}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;color:var(--lime);
+    letter-spacing:0.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;
+    margin-bottom:26px;background:rgba(255,255,255,0.1);padding:8px 14px;border-radius:100px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;}
+  .hero h1{
+    font-size:clamp(42px,6.4vw,76px);font-weight:600;line-height:1.02;color:#fff;max-width:760px;
+  }
+  .hero h1 em{font-style:italic;color:var(--lime);}
+  .hero-sub{margin-top:26px;font-size:18px;color:rgba(255,255,255,0.82);max-width:520px;font-weight:500;}
+  .hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--coral);color:#fff;font-weight:700;font-size:14.5px;
+    padding:15px 28px;border-radius:100px;transition:transform .2s,box-shadow .2s;display:inline-block;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,77,109,0.35);}
+  .btn-ghost{
+    border:1.5px solid rgba(255,255,255,0.4);font-size:14.5px;font-weight:700;padding:15px 28px;border-radius:100px;
+    color:#fff;transition:border-color .2s,background .2s;
+  }
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,0.08);}
+
+  .polaroid{
+    background:#fff;padding:20px 20px 30px;border-radius:8px;
+    transform:rotate(3deg);box-shadow:0 30px 60px rgba(20,10,60,0.4);
+    max-width:460px;width:100%;margin-left:auto;
+  }
+  .polaroid img{border-radius:3px;aspect-ratio:1/1;object-fit:cover;}
+  .polaroid .cap{font-family:'Space Mono',monospace;font-size:15px;color:var(--ink);margin-top:20px;display:flex;justify-content:space-between;}
+  .polaroid .cap span:last-child{color:var(--coral-ink);}
+
+  @media(max-width:820px){
+    .hero-grid{grid-template-columns:1fr;}
+    .polaroid{margin:0 auto;transform:rotate(2deg);max-width:320px;}
+  }
+
+  /* ABOUT */
+  .about{padding:90px 0 70px;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .kicker{
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--indigo);
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;display:block;
+  }
+  .about-grid h2{font-size:clamp(26px,3.2vw,34px);font-weight:600;margin-bottom:18px;line-height:1.15;}
+  .about-grid p{color:var(--ink-soft);font-size:16px;max-width:480px;}
+  .about-grid p+p{margin-top:14px;}
+  .stat-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .stat-card:nth-child(1){border-top:4px solid var(--indigo);}
+  .stat-card:nth-child(2){border-top:4px solid var(--coral);}
+  .stat-card:nth-child(3){border-top:4px solid var(--mint);}
+  .stat-card:nth-child(4){border-top:4px solid var(--lime);}
+  .stat-card .num{font-family:'Fraunces',serif;font-size:28px;font-weight:600;}
+  .stat-card .lbl{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.03em;margin-top:6px;}
+
+  /* SECTION HEAD */
+  .section{padding:90px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:46px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(30px,3.8vw,42px);font-weight:600;}
+  .section-head .desc{color:var(--ink-soft);font-size:15px;max-width:360px;}
+
+  /* SKILLS — mood board */
+  .skills-panel{background:var(--ink);border-radius:24px;padding:56px 48px;position:relative;overflow:hidden;}
+  .skills-panel .section-head h2, .skills-panel .section-head .desc{color:#fff;}
+  .skills-panel .section-head .desc{color:rgba(255,255,255,0.6);}
+  .chip-board{display:flex;flex-wrap:wrap;gap:14px;}
+  .chip{
+    font-family:'Space Mono',monospace;font-size:13.5px;font-weight:700;
+    padding:12px 20px;border-radius:100px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s;
+  }
+  .chip:hover{transform:translateY(-3px) rotate(-1deg);}
+  .chip.c1{background:var(--lime);color:var(--lime-ink);}
+  .chip.c2{background:var(--coral);color:#fff;}
+  .chip.c3{background:var(--indigo);color:#fff;}
+  .chip.c4{background:var(--mint);color:var(--mint-ink);}
+  .chip.outline{background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:#fff;}
+  .tools-row{margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,0.14);}
+  .tools-row .lbl{font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;}
+  .tools-list{display:flex;flex-wrap:wrap;gap:10px 26px;}
+  .tools-list span{color:rgba(255,255,255,0.85);font-size:14px;font-weight:600;}
+
+  /* PROJECTS */
+  .note{
+    font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink-soft);
+    border:1.5px dashed var(--line);padding:14px 18px;border-radius:12px;margin-bottom:38px;
+  }
+  .note strong{color:var(--coral-ink);}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .proj-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:0;overflow:hidden;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;
+  }
+  .proj-card.in{opacity:1;transform:translateY(0);}
+  .proj-card .stripe{height:6px;}
+  .proj-body{padding:26px 26px 24px;}
+  .proj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .tag{
+    font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:0.05em;
+    padding:6px 12px;border-radius:100px;text-transform:uppercase;
+  }
+  .tag.t1{background:rgba(76,60,240,0.10);color:var(--indigo-ink);}
+  .tag.t2{background:rgba(255,77,109,0.10);color:var(--coral-ink);}
+  .tag.t3{background:rgba(0,200,150,0.12);color:var(--mint-ink);}
+  .proj-card h3{font-size:20px;font-weight:600;margin-bottom:9px;}
+  .proj-card .desc{font-size:14px;color:var(--ink-soft);margin-bottom:22px;}
+  .metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:18px;border-top:1px solid var(--line);}
+  .metric .val{font-family:'Fraunces',serif;font-size:21px;font-weight:600;}
+  .metric.t1 .val{color:var(--indigo-ink);}
+  .metric.t2 .val{color:var(--coral-ink);}
+  .metric.t3 .val{color:var(--mint-ink);}
+  .metric .lbl{font-family:'Space Mono',monospace;font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.02em;margin-top:4px;}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:26px;margin-bottom:16px;}
+  .bars span{flex:1;border-radius:2px;}
+
+  /* PROCESS */
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .proc-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px 28px;}
+  .proc-num{
+    font-family:'Fraunces',serif;font-size:34px;font-weight:600;margin-bottom:16px;
+  }
+  .proc-card:nth-child(1) .proc-num{color:var(--indigo);}
+  .proc-card:nth-child(2) .proc-num{color:var(--coral);}
+  .proc-card:nth-child(3) .proc-num{color:var(--mint-ink);}
+  .proc-card h3{font-size:18px;font-weight:600;margin-bottom:10px;}
+  .proc-card p{font-size:14px;color:var(--ink-soft);}
+
+  /* CONTACT */
+  .contact{position:relative;overflow:hidden;padding:100px 0;margin-top:20px;}
+  .contact-band{position:absolute;inset:0;background:var(--coral);clip-path:polygon(0 8%, 100% 0%, 100% 100%, 0% 92%);z-index:0;}
+  .contact-inner{position:relative;z-index:1;text-align:center;}
+  .contact h2{font-size:clamp(32px,5.4vw,58px);font-weight:600;max-width:680px;margin:0 auto 22px;color:#fff;line-height:1.08;}
+  .contact p{color:rgba(255,255,255,0.85);font-size:16px;max-width:460px;margin:0 auto 40px;font-weight:500;}
+  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .clink{
+    background:rgba(255,255,255,0.14);border:1.5px solid rgba(255,255,255,0.3);padding:13px 24px;border-radius:100px;font-size:14px;font-weight:600;
+    display:flex;align-items:center;gap:8px;color:#fff;transition:background .2s,transform .2s;
+  }
+  .clink:hover{background:#fff;color:var(--coral-ink);transform:translateY(-2px);}
+
+  footer{padding:28px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer .f-left{font-family:'Space Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  footer .f-right{font-size:12px;color:var(--ink-soft);}
+
+  @media(max-width:860px){
+    .navlinks{display:none;}
+    .about-grid{grid-template-columns:1fr;gap:32px;}
+    .proj-grid{grid-template-columns:1fr;}
+    .process{grid-template-columns:1fr;}
+    .skills-panel{padding:40px 24px;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px;}
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .metrics-row{grid-template-columns:1fr 1fr;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .proj-card{transition:none;opacity:1;transform:none;}
+    .chip:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="name">Ahad Raj Khan</span>
+    </div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="navcta">SAY HELLO →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-band"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Open to work · 2026</div>
+        <h1>I turn attention<br>into <em>action</em> for<br>brands online.</h1>
+        <p class="hero-sub">Digital marketing student blending SEO, social, paid media and AI automation — building campaigns that get found, get clicked, and get remembered.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">View my work</a>
+          <a href="#contact" class="btn-ghost">Hire me</a>
+        </div>
+      </div>
+      <div class="polaroid">
+        <img src="assets/ahad-photo.png" alt="Ahad Raj Khan">
+        <div class="cap"><span>Ahad Raj Khan</span><span>MKT/26</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="kicker">About</span>
+      <h2>Creativity, run like a growth system.</h2>
+      <p>I'm a 21-year-old BCA student at Invertis University, Bareilly, passionate about digital marketing, social media management, SEO, and AI automation.</p>
+      <p>I enjoy combining creativity and technology to help brands build a strong online presence and connect with the right audience — treating every channel as a lever, and every campaign as a loop of build, measure, and improve.</p>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-card"><div class="num">21</div><div class="lbl">Years old</div></div>
+      <div class="stat-card"><div class="num">BCA</div><div class="lbl">Invertis University</div></div>
+      <div class="stat-card"><div class="num">11</div><div class="lbl">Channels practiced</div></div>
+      <div class="stat-card"><div class="num">AI+</div><div class="lbl">Automation-first</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="skills-panel">
+      <div class="section-head">
+        <h2>Skills &amp; tools</h2>
+        <div class="desc">The channels I work across, and what I run them with.</div>
+      </div>
+      <div class="chip-board">
+        <span class="chip c1">SEO &amp; content</span>
+        <span class="chip c2">Social media strategy</span>
+        <span class="chip c3">Paid ads (Meta &amp; Google)</span>
+        <span class="chip c4">Email marketing</span>
+        <span class="chip c1">GA4 analytics</span>
+        <span class="chip c2">AI automation</span>
+        <span class="chip c3">Brand strategy</span>
+        <span class="chip c4">Community management</span>
+        <span class="chip outline">Short-form video</span>
+        <span class="chip outline">Copywriting</span>
+      </div>
+      <div class="tools-row">
+        <div class="lbl">Tools I use</div>
+        <div class="tools-list">
+          <span>Google Analytics 4</span>
+          <span>Google Search Console</span>
+          <span>Meta Ads Manager</span>
+          <span>Google Ads</span>
+          <span>Mailchimp</span>
+          <span>Looker Studio</span>
+          <span>Canva</span>
+          <span>ChatGPT / AI workflows</span>
+          <span>Zapier / Make</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <div class="desc">Sample campaigns built to demonstrate strategy and channel range.</div>
+    </div>
+    <div class="note"><strong>Note —</strong> as a student, these are concept case studies built to practice strategy and reporting. Real client results will replace them as I take on projects.</div>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I work</h2>
+      <div class="desc">A simple loop I apply to every channel.</div>
+    </div>
+    <div class="process">
+      <div class="proc-card">
+        <div class="proc-num">01</div>
+        <h3>Discover</h3>
+        <p>Understand who the brand needs to reach, where they spend time, and what's stopping them from converting today.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">02</div>
+        <h3>Build</h3>
+        <p>Turn strategy into content, ads, or automations — using AI tools to move faster without losing the brand's voice.</p>
+      </div>
+      <div class="proc-card">
+        <div class="proc-num">03</div>
+        <h3>Optimize</h3>
+        <p>Read the data, cut what isn't working, and double down on the channels earning results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-band"></div>
+  <div class="wrap contact-inner">
+    <div class="eyebrow" style="justify-content:center;background:rgba(255,255,255,0.16);"><span class="dot" style="background:#fff;"></span>Open to work</div>
+    <h2>Let's grow something bold together.</h2>
+    <p>Open to internships, freelance projects, and full-time roles in digital marketing, social media, and AI-driven content.</p>
+    <div class="contact-links">
+      <a href="mailto:Ahadrajkhan04@gmail.com" class="clink">✉ Ahadrajkhan04@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ahad-raj-khan-346685381" class="clink" target="_blank" rel="noopener">in/ahad-raj-khan</a>
+      <a href="https://instagram.com/Ahad_raj_khan_04" class="clink" target="_blank" rel="noopener">@Ahad_raj_khan_04</a>
+      <a href="https://wa.me/918218499349" class="clink" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-left">AHAD RAJ KHAN © 2026</div>
+    <div class="f-right">Bareilly, Uttarakhand region · India</div>
+  </div>
+</footer>
+
+<script>
+  const colors = {
+    t1:{bar:"#4C3CF0"}, t2:{bar:"#FF4D6D"}, t3:{bar:"#00C896"}
+  };
+  const projects = [
+    {
+      tag:"SEO / CONTENT", tagClass:"t1",
+      title:"GreenLeaf Organics — local SEO sprint",
+      desc:"Rebuilt on-page structure and a local content calendar for a fictional organic grocer to win map-pack visibility.",
+      metrics:[["+142%","Organic traffic"],["38","Top-10 keywords"],["4.2","Avg. position"]],
+      bars:[30,45,55,50,70,65,85,90]
+    },
+    {
+      tag:"SOCIAL", tagClass:"t2",
+      title:"Studio Bloom — Instagram growth playbook",
+      desc:"90-day reels and content-pillar system for a fictional home-decor studio to grow an engaged, shoppable audience.",
+      metrics:[["+6.4K","New followers"],["8.9%","Engagement rate"],["210K","Accounts reached"]],
+      bars:[20,35,30,50,48,68,72,88]
+    },
+    {
+      tag:"PAID ADS", tagClass:"t3",
+      title:"UrbanFit Gear — Meta &amp; Google funnel",
+      desc:"Full-funnel paid media plan for a fictional activewear brand, from cold prospecting to retargeting.",
+      metrics:[["4.3x","ROAS"],["-37%","Cost per acquisition"],["3.1%","Click-through rate"]],
+      bars:[40,38,52,60,58,75,80,92]
+    },
+    {
+      tag:"EMAIL", tagClass:"t1",
+      title:"Café Noir — lifecycle email series",
+      desc:"Welcome, abandoned-cart, and re-engagement flows built for a fictional coffee subscription brand.",
+      metrics:[["41%","Open rate"],["12%","Click rate"],["$2.80","Revenue per email"]],
+      bars:[35,40,45,42,60,65,70,78]
+    },
+    {
+      tag:"ANALYTICS", tagClass:"t2",
+      title:"Northwind Realty — GA4 reporting system",
+      desc:"Automated a GA4 and Looker Studio dashboard for a fictional real-estate brand to replace manual weekly reports.",
+      metrics:[["6","Reports automated"],["15 hrs","Saved per month"],["98%","Tracking accuracy"]],
+      bars:[50,55,60,58,72,75,80,85]
+    },
+    {
+      tag:"BRANDING", tagClass:"t3",
+      title:"Wander &amp; Co. — brand launch campaign",
+      desc:"Positioning, identity direction, and a multi-channel launch plan for a fictional travel-gear brand.",
+      metrics:[["320K","Launch reach"],["4.1K","Waitlist signups"],["9","Press mentions"]],
+      bars:[25,30,40,55,50,70,75,90]
+    },
+    {
+      tag:"AI AUTOMATION", tagClass:"t1",
+      title:"BrightPath Tutors — AI content ops",
+      desc:"Built an AI-assisted workflow for a fictional tutoring platform to draft, review, and schedule content at scale.",
+      metrics:[["10x","Content output"],["70%","Time saved on drafts"],["22","Posts per week"]],
+      bars:[28,32,44,52,60,66,80,84]
+    },
+    {
+      tag:"E-COMMERCE", tagClass:"t2",
+      title:"Solace Skincare — full-funnel growth",
+      desc:"Combined SEO, paid social, and email to move a fictional D2C skincare brand from launch to repeat purchase.",
+      metrics:[["+89%","Revenue growth"],["2.7x","Repeat purchase rate"],["18%","Cart recovery"],],
+      bars:[33,38,50,55,62,70,78,95]
+    },
+    {
+      tag:"INFLUENCER", tagClass:"t3",
+      title:"PulseWear — micro-influencer seeding",
+      desc:"Ran a nano and micro-influencer gifting program for a fictional streetwear label to build authentic social proof pre-launch.",
+      metrics:[["24","Creators activated"],["1.2M","Combined reach"],["6.4%","Avg. engagement rate"]],
+      bars:[22,30,38,45,55,60,74,88]
+    },
+    {
+      tag:"APP GROWTH", tagClass:"t1",
+      title:"DailyMint — app install campaign",
+      desc:"Ran ASO and paid UA for a fictional budgeting app, pairing keyword optimization with a Meta ads install funnel.",
+      metrics:[["+58%","Install rate"],["-29%","Cost per install"],["4.6★","App store rating"]],
+      bars:[35,40,48,50,64,68,76,90]
+    },
+    {
+      tag:"B2B / LEAD GEN", tagClass:"t2",
+      title:"Ledgerly — LinkedIn lead-gen system",
+      desc:"Built a content and outreach engine on LinkedIn for a fictional B2B accounting SaaS, pairing thought-leadership posts with gated content.",
+      metrics:[["190","Qualified leads"],["3.8%","Landing page CVR"],["$34","Cost per lead"]],
+      bars:[28,34,42,50,58,66,80,92]
+    }
+  ];
+
+  const grid = document.getElementById('projGrid');
+  grid.innerHTML = projects.map(p => `
+    <div class="proj-card">
+      <div class="stripe" style="background:${colors[p.tagClass].bar}"></div>
+      <div class="proj-body">
+        <div class="proj-top">
+          <span class="tag ${p.tagClass}">${p.tag}</span>
+        </div>
+        <h3>${p.title}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="bars">${p.bars.map(h=>`<span style="height:${h}%;background:${colors[p.tagClass].bar};opacity:0.5"></span>`).join('')}</div>
+        <div class="metrics-row">
+          ${p.metrics.map(m=>`<div class="metric ${p.tagClass}"><div class="val">${m[0]}</div><div class="lbl">${m[1]}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.proj-card').forEach(c=>io.observe(c));
+</script>
+
+</body>
+</html>
